@@ -11,12 +11,13 @@ const gioca = document.createElement("form");
 const numeroGiocata = document.createElement("input");
 const inizio = document.createElement("button");
 const continua = document.createElement("button");
-const testo = document.querySelector('desc')
+const testo = document.querySelector(".desc");
 
 const numeriEstratti = [];
 let numeriEstrattiGiocatore = [];
 let indiceEstrazione = 0;
 let conta = 0;
+let conta2 = 0;
 
 numeriUtilizzati.appendChild(gioca);
 gioca.appendChild(numeroGiocata);
@@ -50,8 +51,8 @@ const celleTombola = (tombola) => {
   }
 
   for (let i = 0; i < tombola; i++) {
-    const randomizator = Math.round(Math.random() * tombola);
-    numeriEstratti.push(randomizator);
+    const randomizator = Math.round(Math.random() * tombola + 1);
+   
 
     const cellaNumero = document.createElement("div");
     const numero = document.createElement("p");
@@ -74,7 +75,8 @@ const numeriGiocatore = (e) => {
   const decisione = numeroGiocata.value;
   console.log(numeriUtilizzati);
   for (let i = 0; i < decisione; i++) {
-    numeriEstrattiGiocatore.push(Math.round(Math.random() * modalita));
+    
+    numeriEstrattiGiocatore.push(Math.round(Math.random() * modalita + 1));
 
     const cellaNumero = document.createElement("div");
     const numGiocatore = document.createElement("p");
@@ -97,21 +99,33 @@ inizio.addEventListener("click", (e) => {
 continua.addEventListener("click", () => {
   const gruppoEstrazione = document.querySelectorAll(".numEstrazione");
 
+  // Mostro il prossimo numero estratto
   if (indiceEstrazione < gruppoEstrazione.length) {
     const numeroDaMostrare = gruppoEstrazione[indiceEstrazione];
     numeroDaMostrare.style.display = "inline-block";
-
     const numeroEstratto = Number(numeroDaMostrare.textContent);
+
+    // Evidenzio se il numero appartiene al giocatore
     if (numeriEstrattiGiocatore.includes(numeroEstratto)) {
-      numeroDaMostrare.style.backgroundColor = "yellow"; // evidenzia
-      
+      numeroDaMostrare.style.backgroundColor = "yellow";
+      conta++;
     }
 
-    indiceEstrazione++;
-console.log(indiceEstrazione)
-if (indiceEstrazione === numeriEstrattiGiocatore.length)
-{testo.textContent = 'Hai Fatto tombola!'}
+    indiceEstrazione++; // passo al numero successivo
+  }
 
-  } 
+  console.log(conta);
+  console.log();
+
+  if (conta == numeriEstrattiGiocatore.length) {
+    testo.textContent = " TOMBOLA";
+
+    numeriTombola.innerHTML = "";
+    numeriUtilizzati.innerHTML = "";
+    const numeriEstratti = [];
+    numeriEstrattiGiocatore = [];
+    indiceEstrazione = 0;
+    conta = 0;
+    conta2 = 0;
+  }
 });
-
