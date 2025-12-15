@@ -1,0 +1,19 @@
+body {
+  background-color: rgb(10, 12, 22);
+  color: white
+}
+
+.sezione1 {
+
+}
+
+.sezione2 {
+
+}
+.cellaNumero {
+  display: inline-block;
+  background-color: #5e165d;
+  width: 5%;
+  height: 30px;
+
+}
