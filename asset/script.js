@@ -24,7 +24,13 @@ gioca.appendChild(numeroGiocata);
 gioca.appendChild(inizio);
 inizio.innerHTML = "Gioca";
 continua.innerHTML = "Continua";
+numeroGiocata.classList.add = 'rivela';
+inizio.classList.add = 'rivela';
 numeroGiocata.placeholder = "scrivi il numero dei numeri da giocare";
+numeroGiocata.type = "range";
+numeroGiocata.min = "1";
+numeroGiocata.max = "5";
+numeroGiocata.required;
 numeroGiocata.style.display = "none";
 inizio.style.display = "none";
 
@@ -44,25 +50,31 @@ versioneAmericana.addEventListener("click", () => {
 });
 
 const celleTombola = (tombola) => {
+  // reset
+  numeriTombola.innerHTML = "";
+
   const numeriEstratti = [];
-  console.log(numeriTombola);
-  while (numeriTombola.firstChild) {
-    numeriTombola.removeChild(numeriTombola.firstChild);
+
+  while (numeriEstratti.length < tombola) {
+    const randomizator = Math.floor(Math.random() * tombola) + 1;
+
+    if (!numeriEstratti.includes(randomizator)) {
+      numeriEstratti.push(randomizator);
+
+      const cellaNumero = document.createElement("div");
+      const numero = document.createElement("p");
+
+      numero.classList.add("numEstrazione");
+      numero.style.display = "none";
+      cellaNumero.classList.add("cellaNumero");
+
+      numero.textContent = randomizator;
+
+      cellaNumero.appendChild(numero);
+      numeriTombola.appendChild(cellaNumero);
+    }
   }
 
-  for (let i = 0; i < tombola; i++) {
-    const randomizator = Math.round(Math.random() * tombola + 1);
-   
-
-    const cellaNumero = document.createElement("div");
-    const numero = document.createElement("p");
-    numero.classList.add("numEstrazione");
-    numero.style.display = "none";
-    cellaNumero.classList.add("cellaNumero");
-    numeriTombola.appendChild(cellaNumero);
-    cellaNumero.appendChild(numero);
-    numero.textContent = randomizator;
-  }
   console.log(numeriEstratti);
 };
 
@@ -75,7 +87,6 @@ const numeriGiocatore = (e) => {
   const decisione = numeroGiocata.value;
   console.log(numeriUtilizzati);
   for (let i = 0; i < decisione; i++) {
-    
     numeriEstrattiGiocatore.push(Math.round(Math.random() * modalita + 1));
 
     const cellaNumero = document.createElement("div");
@@ -94,28 +105,28 @@ const numeriGiocatore = (e) => {
 
 inizio.addEventListener("click", (e) => {
   numeriGiocatore(e);
+  versioneAmericana.style.display = 'none';
+versioneItaliana.style.display = 'none';
 });
 
 continua.addEventListener("click", () => {
   const gruppoEstrazione = document.querySelectorAll(".numEstrazione");
-
-  // Mostro il prossimo numero estratto
+  conta2++;
   if (indiceEstrazione < gruppoEstrazione.length) {
     const numeroDaMostrare = gruppoEstrazione[indiceEstrazione];
     numeroDaMostrare.style.display = "inline-block";
     const numeroEstratto = Number(numeroDaMostrare.textContent);
 
-    // Evidenzio se il numero appartiene al giocatore
     if (numeriEstrattiGiocatore.includes(numeroEstratto)) {
       numeroDaMostrare.style.backgroundColor = "yellow";
       conta++;
     }
 
-    indiceEstrazione++; // passo al numero successivo
+    indiceEstrazione++;
   }
 
   console.log(conta);
-  console.log();
+  console.log(modalita);
 
   if (conta == numeriEstrattiGiocatore.length) {
     testo.textContent = " TOMBOLA";
@@ -127,5 +138,20 @@ continua.addEventListener("click", () => {
     indiceEstrazione = 0;
     conta = 0;
     conta2 = 0;
+    versioneAmericana.style.display = "inline-block";
+    versioneItaliana.style.display = "inline-block";
+  } else if (conta2 > modalita) {
+    testo.textContent = " HAI PERSO";
+
+    numeriTombola.innerHTML = "";
+    numeriUtilizzati.innerHTML = "";
+    const numeriEstratti = [];
+    numeriEstrattiGiocatore = [];
+    indiceEstrazione = 0;
+    conta = 0;
+    conta2 = 0;
+    versioneAmericana.style.display = "inline-block";
+    versioneItaliana.style.display = "inline-block";
   }
+  console.log(conta2);
 });
