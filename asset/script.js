@@ -24,12 +24,12 @@ gioca.appendChild(numeroGiocata);
 gioca.appendChild(inizio);
 inizio.innerHTML = "Gioca";
 continua.innerHTML = "Continua";
-numeroGiocata.classList.add = 'rivela';
-inizio.classList.add = 'rivela';
+numeroGiocata.classList.add = "rivela";
+inizio.classList.add = "rivela";
 numeroGiocata.placeholder = "scrivi il numero dei numeri da giocare";
 numeroGiocata.type = "range";
-numeroGiocata.min = "1";
-numeroGiocata.max = "5";
+numeroGiocata.min = "4";
+numeroGiocata.max = "12";
 numeroGiocata.required;
 numeroGiocata.style.display = "none";
 inizio.style.display = "none";
@@ -105,8 +105,8 @@ const numeriGiocatore = (e) => {
 
 inizio.addEventListener("click", (e) => {
   numeriGiocatore(e);
-  versioneAmericana.style.display = 'none';
-versioneItaliana.style.display = 'none';
+  versioneAmericana.style.display = "none";
+  versioneItaliana.style.display = "none";
 });
 
 continua.addEventListener("click", () => {
